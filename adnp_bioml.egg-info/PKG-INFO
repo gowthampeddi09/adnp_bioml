@@ -1,0 +1,127 @@
+Metadata-Version: 2.4
+Name: adnp-bioml
+Version: 1.0.0
+Summary: AI-Powered ADNP Mutation Analysis — Production-Grade Bioinformatics ML Platform
+Author-email: Gowtham <gowtham@example.com>
+License: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=1.24.0
+Requires-Dist: pandas>=2.0.0
+Requires-Dist: scipy>=1.10.0
+Requires-Dist: biopython>=1.81
+Requires-Dist: scikit-learn>=1.3.0
+Requires-Dist: xgboost>=2.0.0
+Requires-Dist: lightgbm>=4.0.0
+Requires-Dist: imbalanced-learn>=0.11.0
+Requires-Dist: torch>=2.0.0
+Requires-Dist: transformers>=4.30.0
+Requires-Dist: optuna>=3.3.0
+Requires-Dist: mlflow>=2.8.0
+Requires-Dist: shap>=0.42.0
+Requires-Dist: matplotlib>=3.7.0
+Requires-Dist: seaborn>=0.12.0
+Requires-Dist: plotly>=5.15.0
+Requires-Dist: requests>=2.31.0
+Requires-Dist: aiohttp>=3.9.0
+Requires-Dist: networkx>=3.1
+Requires-Dist: pydantic>=2.5.0
+Requires-Dist: pydantic-settings>=2.1.0
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: rich>=13.0.0
+Requires-Dist: typer>=0.9.0
+Requires-Dist: pytest>=7.4.0
+Requires-Dist: pytest-cov>=4.1.0
+Provides-Extra: gpu
+Requires-Dist: torch>=2.0.0; extra == "gpu"
+Provides-Extra: dev
+Requires-Dist: ruff>=0.1.0; extra == "dev"
+Requires-Dist: mypy>=1.5.0; extra == "dev"
+Requires-Dist: pre-commit>=3.4.0; extra == "dev"
+
+# ADNP BioML Platform
+
+![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-red.svg)
+![License MIT](https://img.shields.io/badge/license-MIT-green.svg)
+
+An AI-powered, production-grade bioinformatics platform for the analysis of ADNP mutations and their role in neurodevelopmental disorders.
+
+This system replaces fragmented undergraduate scripts with a unified, scalable ML engineering pipeline that bridges the gap between raw biological sequences, machine learning, and clinical interpretability.
+
+## 🧬 Biological Scope
+
+The platform accurately models the central dogma of molecular biology and advanced genomic concepts:
+- **DNA Operations**: Reverse complementation, k-mers, ORFs, restriction sites.
+- **Transcription & Splicing**: Promoter elements, poly-A, GT-AG canonical splicing, and exon skipping.
+- **Translation**: Reading frames, standard genetic codes, human codon usage bias.
+- **Protein Analysis**: Domain detection (C2H2 Zinc Fingers, Homeobox), Motif scanning (NAP peptide, NLS, PTMs), Physicochemical properties (GRAVY, pI).
+
+## 🧠 Machine Learning Engine
+
+The platform integrates both classical Bioinformatics and modern Deep Learning representations:
+- **Data Ingestion**: Automated retrieval from NCBI Entrez, ClinVar, and UniProt.
+- **Dataset Construction**: Correctly parsing FASTA files, mapping mutations, and generating biological labels (Pathogenic vs Benign).
+- **Hybrid Feature Pipeline**: Combines 400+ classical features (AAC, DPC, Grantham) with high-dimensional **ESM-2 protein language model embeddings**.
+- **Model Training**: Benchmarks multiple models (XGBoost, Random Forest, SVM) with SMOTE for class imbalance and MLflow for tracking.
+- **Explainability**: SHAP (SHapley Additive exPlanations) directly mapped to biological properties, ensuring clinical trustworthiness.
+
+## 🚀 Getting Started
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/adnp_bioml.git
+cd adnp_bioml
+
+# Create a virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install the package
+pip install -e .
+```
+
+### Running the Pipeline
+
+The platform uses a centralized Typer CLI for ease of use:
+
+```bash
+# 1. Fetch data and build the dataset
+python scripts/run_pipeline.py data
+
+# 2. Extract features (Classical + ESM-2)
+python scripts/run_pipeline.py features
+
+# 3. Train models
+python scripts/run_pipeline.py train
+
+# 4. Generate explainability reports
+python scripts/run_pipeline.py explain
+
+# Or run the entire pipeline at once
+python scripts/run_pipeline.py full
+```
+
+## 📁 Architecture
+
+```
+adnp_bioml/
+├── configs/               # YAML configuration files (hyperparameters, biological constants)
+├── scripts/               # Entry points (e.g., run_pipeline.py)
+├── src/
+│   ├── biology/           # Core biology (DNA, RNA, proteins, domains, alignment)
+│   ├── common/            # Logging, custom types, biological constants
+│   ├── data/              # NCBI/ClinVar ingestion, dataset building
+│   ├── features/          # Feature engineering & ESM-2 embeddings
+│   ├── genomics/          # Variant analysis & Drug target identification
+│   ├── models/            # Cross-validation, model training, SHAP explainability
+│   └── visualization/     # Publication-ready plots (EDA, Hotspots, t-SNE)
+└── tests/                 # Unit and integration tests (TBD)
+```
+
+## 🔬 Drug Target Identification
+
+The platform includes a Phase 3 genomics module that maps identified pathogenic mutations to disrupted pathways (Wnt, Chromatin Remodeling, Autophagy) and suggests actionable therapeutic strategies, including davunetide (NAP peptide) and epigenetic modulators.

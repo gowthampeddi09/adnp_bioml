@@ -1,0 +1,98 @@
+[project]
+name = "adnp-bioml"
+version = "1.0.0"
+description = "AI-Powered ADNP Mutation Analysis — Production-Grade Bioinformatics ML Platform"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Gowtham", email = "gowtham@example.com"},
+]
+
+dependencies = [
+    # ===== Core Scientific Stack =====
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scipy>=1.10.0",
+
+    # ===== Bioinformatics =====
+    "biopython>=1.81",           # Sequence I/O, NCBI Entrez, alignments
+
+    # ===== Machine Learning — Classical =====
+    "scikit-learn>=1.3.0",
+    "xgboost>=2.0.0",
+    "lightgbm>=4.0.0",
+    "imbalanced-learn>=0.11.0",  # SMOTE, ADASYN for class imbalance
+
+    # ===== Machine Learning — Deep Learning =====
+    "torch>=2.0.0",
+    "transformers>=4.30.0",      # ESM-2 and ProtBERT
+
+    # ===== Hyperparameter Optimization =====
+    "optuna>=3.3.0",
+
+    # ===== Experiment Tracking =====
+    "mlflow>=2.8.0",
+
+    # ===== Explainability =====
+    "shap>=0.42.0",
+
+    # ===== Visualization =====
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+    "plotly>=5.15.0",
+
+    # ===== Data Fetching =====
+    "requests>=2.31.0",
+    "aiohttp>=3.9.0",
+
+    # ===== Network Biology =====
+    "networkx>=3.1",
+
+    # ===== Configuration & Utilities =====
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.0.0",               # Beautiful terminal output
+    "typer>=0.9.0",               # CLI framework
+
+    # ===== Testing =====
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch>=2.0.0",
+]
+dev = [
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+    "pre-commit>=3.4.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true

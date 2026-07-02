@@ -1,0 +1,159 @@
+# =============================================================================
+# ADNP BioML Platform — Default Configuration
+# =============================================================================
+# Every setting here controls a real biological or computational decision.
+# Change with understanding, not guesswork.
+
+project:
+  name: "adnp-bioml"
+  version: "1.0.0"
+  seed: 42                    # Reproducibility seed for all randomness
+  log_level: "INFO"
+
+# ---------------------------------------------------------------------------
+# ADNP Gene & Protein Reference
+# ---------------------------------------------------------------------------
+# ADNP (Activity-Dependent Neuroprotector Homeobox Protein)
+# Gene ID: 23394 | UniProt: Q9NQI0 | Chromosome: 20q13.13
+# Protein length: 1102 amino acids (canonical isoform)
+# Key domains: 9 zinc fingers (C2H2), 1 homeobox domain
+# Key motif: NAP octapeptide (NAPVSIPQ) — neuroprotective
+reference:
+  gene_name: "ADNP"
+  gene_id: 23394              # NCBI Gene ID
+  uniprot_id: "Q9H2P0"        # UniProt accession
+  refseq_protein: "NP_056154.2"  # RefSeq protein accession
+  refseq_mrna: "NM_015339.5"    # RefSeq mRNA accession
+  chromosome: "20"
+  protein_length: 1102
+  organism: "Homo sapiens"
+  taxonomy_id: 9606
+
+# ---------------------------------------------------------------------------
+# Data Ingestion
+# ---------------------------------------------------------------------------
+data:
+  ncbi:
+    email: "your_email@example.com"    # Required by NCBI Entrez
+    api_key: null                       # Optional: speeds up requests
+    max_retries: 3
+    retry_delay: 5                      # seconds
+  clinvar:
+    gene: "ADNP"
+    assembly: "GRCh38"
+  uniprot:
+    base_url: "https://rest.uniprot.org"
+  ensembl:
+    base_url: "https://rest.ensembl.org"
+    species: "homo_sapiens"
+
+  # Where to store downloaded/processed data
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  cache_dir: "data/cache"
+
+# ---------------------------------------------------------------------------
+# Feature Engineering
+# ---------------------------------------------------------------------------
+features:
+  classical:
+    aac: true                  # Amino Acid Composition (20 features)
+    dpc: true                  # Dipeptide Composition (400 features)
+    physicochemical: true      # Hydrophobicity, charge, MW, etc. (~15 features)
+    kmer_k: 3                  # K-mer frequency (k=3 → 8000 features before selection)
+    kmer_top_n: 500            # Keep top N k-mers by variance
+    sequence_properties: true  # Length, disorder, etc. (~10 features)
+
+  embeddings:
+    model: "esm2_t6_8M_UR50D"    # ESM-2 smallest model (CPU-friendly)
+    # Alternatives:
+    #   "esm2_t12_35M_UR50D"     — 12 layers, 35M params
+    #   "esm2_t33_650M_UR50D"    — 33 layers, 650M params (GPU required)
+    #   "Rostlab/prot_bert_bfd"  — ProtBERT alternative
+    batch_size: 8
+    max_length: 1200             # ADNP is 1102 aa, leave margin
+    cache_embeddings: true       # Save computed embeddings to disk
+    device: "auto"               # "auto", "cpu", or "cuda"
+
+  # Feature selection after combining classical + embeddings
+  selection:
+    method: "mutual_info"        # "mutual_info", "f_classif", "none"
+    top_k: 200                   # Keep top K features
+
+# ---------------------------------------------------------------------------
+# Model Training
+# ---------------------------------------------------------------------------
+training:
+  # Cross-validation
+  cv_folds: 5
+  cv_stratified: true
+  cv_shuffle: true
+
+  # Class imbalance handling
+  imbalance_strategy: "smote"    # "smote", "adasyn", "class_weight", "none"
+  smote_k_neighbors: 5
+
+  # Models to benchmark
+  models:
+    - logistic_regression
+    - random_forest
+    - xgboost
+    - lightgbm
+    - svm
+    - isolation_forest
+    - cnn
+    - bilstm
+
+  # Hyperparameter optimization
+  hpo:
+    enabled: true
+    n_trials: 50                 # Optuna trials per model
+    timeout: 3600                # Max seconds per model
+    metric: "f1_weighted"        # Optimization target
+
+  # MLflow experiment tracking
+  experiment:
+    name: "adnp-mutation-classification"
+    tracking_uri: "mlruns"       # Local MLflow storage
+
+# ---------------------------------------------------------------------------
+# Evaluation
+# ---------------------------------------------------------------------------
+evaluation:
+  metrics:
+    - accuracy
+    - precision_macro
+    - recall_macro
+    - f1_weighted
+    - f1_macro
+    - roc_auc
+    - pr_auc
+    - mcc                        # Matthews Correlation Coefficient
+    - sensitivity
+    - specificity
+    - brier_score
+  calibration: true
+  confusion_matrix: true
+  statistical_tests: true        # McNemar's test between models
+
+# ---------------------------------------------------------------------------
+# Explainability
+# ---------------------------------------------------------------------------
+explainability:
+  shap:
+    enabled: true
+    max_samples: 100             # Samples for SHAP computation
+    plot_top_features: 20
+  feature_importance: true
+  mutation_impact_mapping: true  # Map features back to protein positions
+
+# ---------------------------------------------------------------------------
+# Output
+# ---------------------------------------------------------------------------
+output:
+  figures_dir: "outputs/figures"
+  models_dir: "outputs/models"
+  reports_dir: "outputs/reports"
+  embeddings_dir: "outputs/embeddings"
+  figure_format: "svg"           # "svg" for publication, "png" for quick view
+  figure_dpi: 300

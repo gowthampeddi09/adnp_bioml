@@ -1,0 +1,21 @@
+feature,mean_abs_shap,biological_interpretation
+ESM2_26,0.05199140982601239,ESM-2 embedding dimension 26 — learned evolutionary/structural feature
+ESM2_268,0.03792298952995249,ESM-2 embedding dimension 268 — learned evolutionary/structural feature
+MUT_grantham_distance,0.03780401651830316,Biochemical distance between amino acids — higher = more radical substitution
+MUT_delta_polarity,0.030535518016132156,Mutation feature: delta_polarity
+ESM2_307,0.027557046305824527,ESM-2 embedding dimension 307 — learned evolutionary/structural feature
+MUT_norm_position,0.025287640583720652,Mutation position (normalized) — C-terminal mutations often more damaging in ADNP
+ESM2_15,0.012058468947540028,ESM-2 embedding dimension 15 — learned evolutionary/structural feature
+ESM2_5,0.011594232505581985,ESM-2 embedding dimension 5 — learned evolutionary/structural feature
+DPC_VN,0.01075212818301896,Dipeptide V-N frequency — captures local sequence context
+ESM2_160,0.010421947944593064,ESM-2 embedding dimension 160 — learned evolutionary/structural feature
+ESM2_297,0.008862154200323323,ESM-2 embedding dimension 297 — learned evolutionary/structural feature
+ESM2_316,0.007350163198052718,ESM-2 embedding dimension 316 — learned evolutionary/structural feature
+ESM2_204,0.00713578144573672,ESM-2 embedding dimension 204 — learned evolutionary/structural feature
+ESM2_216,0.006183007446039459,ESM-2 embedding dimension 216 — learned evolutionary/structural feature
+ESM2_261,0.0051076903865385995,ESM-2 embedding dimension 261 — learned evolutionary/structural feature
+ESM2_311,0.004933004168830638,ESM-2 embedding dimension 311 — learned evolutionary/structural feature
+ESM2_34,0.002369732209635959,ESM-2 embedding dimension 34 — learned evolutionary/structural feature
+ESM2_215,0.0019408900130227,ESM-2 embedding dimension 215 — learned evolutionary/structural feature
+ESM2_44,0.001703096957486088,ESM-2 embedding dimension 44 — learned evolutionary/structural feature
+ESM2_37,0.001667972747496762,ESM-2 embedding dimension 37 — learned evolutionary/structural feature

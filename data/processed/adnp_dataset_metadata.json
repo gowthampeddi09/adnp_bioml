@@ -1,0 +1,18 @@
+{
+  "total_samples": 167,
+  "label_distribution": {
+    "0": 128,
+    "1": 39
+  },
+  "mutation_types": {
+    "silent": 79,
+    "missense": 73,
+    "nonsense": 14,
+    "wildtype": 1
+  },
+  "sequence_length_stats": {
+    "mean": 1047.8083832335328,
+    "min": 2,
+    "max": 1102
+  }
+}
